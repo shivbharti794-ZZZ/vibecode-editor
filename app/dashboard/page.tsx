@@ -1,7 +1,13 @@
 import AddNewButton from "@/features/dashboard/components/add-new-btn";
-import AddRepo from '@/features/dashboard/components/add-repo';
+import AddRepo from "@/features/dashboard/components/add-repo";
 import ProjectTable from "@/features/dashboard/components/project-table";
-import { getAllPlaygroundForUser , deleteProjectById ,editProjectById , duplicateProjectById} from "@/features/playground/actions";
+import {
+  getAllPlaygroundForUser,
+  deleteProjectById,
+  editProjectById,
+  duplicateProjectById,
+} from "@/features/playground/actions";
+import type { Project } from "@/features/dashboard/type";
 
 const EmptyState = () => (
   <div className="flex flex-col items-center justify-center py-16">
@@ -24,12 +30,18 @@ const DashboardMainPage = async () => {
         {playgrounds && playgrounds.length === 0 ? (
           <EmptyState />
         ) : (
-          // @ts-ignore
           <ProjectTable
-            projects={playgrounds || []}
-            onDeleteProject={deleteProjectById}
-            onUpdateProject={editProjectById}
-            onDuplicateProject={duplicateProjectById}
+            projects={(playgrounds as unknown as Project[]) || []}
+            onDeleteProject={deleteProjectById as unknown as (id: string) => Promise<void>}
+            onUpdateProject={
+              editProjectById as unknown as (
+                id: string,
+                data: { title: string; description: string }
+              ) => Promise<void>
+            }
+            onDuplicateProject={
+              duplicateProjectById as unknown as (id: string) => Promise<void>
+            }
           />
         )}
       </div>
