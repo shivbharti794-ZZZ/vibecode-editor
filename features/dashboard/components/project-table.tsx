@@ -199,7 +199,7 @@ export default function ProjectTable({
                     </Link>
                     <span className="text-sm text-gray-500 line-clamp-1">
                       {project.description}
-                    </span>
+                     </span>
                   </div>
                 </TableCell>
                 <TableCell>
